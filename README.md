@@ -223,3 +223,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 ## License
 
 [MIT License](LICENSE)
+
+## Known Limits
+
+- **Sandboxing:** Container runs as non-root `USER 1000` on a digest-pinned Python 3.12 base, without a nested sandbox for generated code.
+- **Approvals & Telemetry (Wave 3):** Approval TTL expiration, OpenTelemetry spans, per-task cost caps, and a golden-dataset external evaluation harness are pending Wave 3.
