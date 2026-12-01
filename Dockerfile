@@ -56,4 +56,7 @@ VOLUME ["/app/captainsnow_memory"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
     CMD curl -fsS http://localhost:8000/health || exit 1
 
+RUN useradd -u 1000 -m -d /app snow && chown -R 1000:1000 /app
+USER 1000
+
 CMD ["./start.sh"]
