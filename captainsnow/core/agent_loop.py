@@ -68,6 +68,7 @@ async def run_agent_loop(
     tools: Optional[List[dict]] = None,
     max_steps: int = 24,
     complexity: str = "high",
+    telemetry: Optional[Any] = None,
 ) -> str:
     """Run the tool-calling loop until a plain-text reply or step exhaustion.
 
@@ -81,7 +82,13 @@ async def run_agent_loop(
             response = await router.chat(
                 system, messages, tools=tools, complexity=complexity,
             )
+            if telemetry is not None:
+                cost = float(response.get("cost_usd", 0.0)) if isinstance(response, dict) else 0.0
+                with telemetry.chat(model="cascade", cost_usd=cost):
+                    pass
         except Exception as e:
+            if type(e).__name__ == "CostBudgetExceeded":
+                raise
             return last_text or f"Model error: {e}"
 
         content = (response.get("content") or "").strip()
@@ -106,9 +113,15 @@ async def run_agent_loop(
                     f"Expected JSON like {{\"task\": \"what to do\"}}."
                 )
             else:
-                result = await invoke_skill(
-                    name, {"prompt": task, "action": "execute"}
-                )
+                if telemetry is not None:
+                    with telemetry.execute_tool(name):
+                        result = await invoke_skill(
+                            name, {"prompt": task, "action": "execute"}
+                        )
+                else:
+                    result = await invoke_skill(
+                        name, {"prompt": task, "action": "execute"}
+                    )
             messages.append({
                 "role": "tool",
                 "tool_call_id": tc["id"],

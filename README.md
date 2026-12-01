@@ -227,4 +227,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 ## Known Limits
 
 - **Sandboxing:** Container runs as non-root `USER 1000` on a digest-pinned Python 3.12 base, without a nested sandbox for generated code.
-- **Approvals & Telemetry (Wave 3):** Approval TTL expiration, OpenTelemetry spans, per-task cost caps, and a golden-dataset external evaluation harness are pending Wave 3.
+- **Wave 3 Controls:** `run_agent_loop` now supports optional `TaskTelemetry` cost-cap and span tracking, alongside `ApprovalStore` (5–60 min TTL + single-use claim) and `eval_harness` (`captainsnow.wave3`). Live OTLP exporter wiring remains optional.
