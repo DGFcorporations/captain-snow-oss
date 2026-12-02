@@ -52,7 +52,7 @@ models:
 
   gemini:
     api_key: "${GEMINI_API_KEY}"
-    model: "gemini-2.5-flash"
+    model: "gemini-3.5-flash-lite"
 
   kimi:
     api_key: "${KIMI_API_KEY}"
